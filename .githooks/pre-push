@@ -1,0 +1,5 @@
+#!/bin/sh
+# 中身は ~/programming/my-tools/sec-audit の実行器が持つ。ここに検査を書き足さない（リポごとに写すと片方だけ直る）
+gate="$HOME/programming/my-tools/sec-audit/gate-hook.sh"
+[ -x "$gate" ] || { echo "sec-gate: 実行器が無いので検査を飛ばした（$gate）" >&2; exit 0; }
+exec "$gate" "$@"
